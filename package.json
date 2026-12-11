@@ -1,0 +1,15 @@
+{
+  "name": "mokyklos-mitybos-gidas",
+  "version": "1.0.0",
+  "description": "Mokyklos mitybos gidas – Pijaus, Igno ir Dominyko STEAM projektas. Mokyklos valgyklos savaitės meniu analizė su dirbtiniu intelektu.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "authors": [
+    "Pijus",
+    "Ignas",
+    "Dominykas"
+  ],
+  "license": "MIT"
+}

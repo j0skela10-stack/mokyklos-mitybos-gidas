@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mokyklos mitybos gidas | Pilna mitybos stebėjimo sistema</title>
+    <meta name="description" content="Mokyklos mitybos gidas – Pijaus, Igno ir Dominyko STEAM projektas: mokyklos valgyklos meniu, kito maisto AI analizė, žmonių profiliai ir asmeninė mitybos statistika.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 1. PAGRINDINĖ VIRŠUTINĖ NAVIGACIJA -->
+    <header class="site-header tracker-header">
+        <div class="container header-inner">
+            <a href="#pradzia" class="brand-logo" id="brandLogoLink" aria-label="Mokyklos mitybos gidas">
+                <div class="brand-icon-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="22" fill="#E6F5EC" stroke="#2E7D5B" stroke-width="2.5"/>
+                        <path d="M14 26C14 31.5228 18.4772 36 24 36C29.5228 36 34 31.5228 34 26H14Z" fill="#2E7D5B"/>
+                        <path d="M24 11C24 11 28 13 28 17C28 19.5 26 21 24 21C22 21 20 19.5 20 17C20 13 24 11 24 11Z" fill="#52B788"/>
+                        <circle cx="18" cy="22" r="3" fill="#F59E0B"/>
+                        <circle cx="30" cy="22" r="3" fill="#FBBF24"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Mokyklos mitybos gidas</span>
+                    <span class="brand-authors">Mitybos stebėjimo sistema</span>
+                </div>
+            </a>
+
+            <!-- 3 pagrindinės skiltys -->
+            <nav class="primary-tabs-nav" id="primaryNav" role="tablist" aria-label="Pagrindinė navigacija">
+                <button type="button" class="primary-tab-btn active" data-section="valgykla" role="tab" aria-selected="true">
+                    <span class="tab-emoji" aria-hidden="true">🍽️</span>
+                    <span>Valgyklos meniu</span>
+                </button>
+                <button type="button" class="primary-tab-btn" data-section="kitas-maistas" role="tab" aria-selected="false">
+                    <span class="tab-emoji" aria-hidden="true">🥗</span>
+                    <span>Kitas maistas</span>
+                </button>
+                <button type="button" class="primary-tab-btn" data-section="zmones" role="tab" aria-selected="false">
+                    <span class="tab-emoji" aria-hidden="true">👥</span>
+                    <span>Žmonės</span>
+                    <span class="nav-count-badge" id="navPeopleCount">0</span>
+                </button>
+            </nav>
+
+            <!-- Aktyvaus žmogaus pasirinkimas ir AI būsena -->
+            <div class="header-right-controls">
+                <div class="active-person-switcher" title="Pasirinkite aktyvų žmogų">
+                    <span class="switcher-icon" aria-hidden="true">👤</span>
+                    <select id="headerActivePersonSelect" class="header-person-select" aria-label="Aktyvus žmogus">
+                        <option value="">Pasirinkite žmogų...</option>
+                    </select>
+                </div>
+                <button type="button" class="api-status-pill" id="apiStatusBtn" title="AI API serverio nustatymai">
+                    <span class="status-dot" id="apiStatusDot"></span>
+                    <span id="apiStatusText" class="api-status-label">AI API</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="pradzia">
+        <!-- =====================================================================
+             SKILTIS 1: VALGYKLOS MENIU (ESAMAS PROJEKTAS + DIENORAŠČIO INTEGRACIJA)
+             ===================================================================== -->
+        <section class="menu-input-section app-view-section" id="meniu-ivedimas" data-view="valgykla">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 18px;">
+                    <div>
+                        <span class="section-eyebrow">Mokyklos valgykla</span>
+                        <h2 class="section-title" style="margin: 0;">Mokyklos valgyklos penkių dienų meniu</h2>
+                    </div>
+                </div>
+
+                <!-- MOKYKLOS VALGYKLOS PERKĖLIMO Į ŽMOGAUS DIENORAŠTĮ JUOSTA -->
+                <div class="canteen-diary-bar" id="canteenDiaryBar">
+                    <div class="canteen-diary-bar-top">
+                        <div class="canteen-diary-title-wrap">
+                            <span class="canteen-diary-icon" aria-hidden="true">📒</span>
+                            <div>
+                                <h3>Perkelti pasirinktus valgyklos patiekalus į maisto dienoraštį</h3>
+                                <p>Pasirinkite žmogų, dieną, suvalgytos porcijos dalį ir pažymėkite patiekalus žemiau esančiame valgyklos meniu.</p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-lg" id="addCanteenToDiaryBtn">
+                            <span>➕</span>
+                            <span>Pridėti prie maisto dienoraščio</span>
+                        </button>
+                    </div>
+
+                    <div class="canteen-diary-controls">
+                        <div class="cd-control">
+                            <label for="canteenPersonSelect">👤 Žmogus</label>
+                            <div class="cd-person-row">
+                                <select id="canteenPersonSelect" class="form-select"></select>
+                                <button type="button" class="btn btn-outline btn-sm" id="canteenQuickAddPersonBtn" title="Sukurti naują žmogaus profilį">+ Naujas</button>
+                            </div>
+                        </div>
+
+                        <div class="cd-control">
+                            <label for="canteenWeekdaySelect">📅 Valgyklos savaitės diena</label>
+                            <select id="canteenWeekdaySelect" class="form-select">
+                                <option value="pirmadienis">1. Pirmadienis</option>
+                                <option value="antradienis">2. Antradienis</option>
+                                <option value="treciadienis">3. Trečiadienis</option>
+                                <option value="ketvirtadienis">4. Ketvirtadienis</option>
+                                <option value="penktadienis">5. Penktadienis</option>
+                            </select>
+                        </div>
+
+                        <div class="cd-control">
+                            <label for="canteenDiaryDateInput">📆 Dienoraščio data</label>
+                            <input type="date" id="canteenDiaryDateInput" class="form-input">
+                        </div>
+
+                        <div class="cd-control">
+                            <label for="canteenTimeInput">🕒 Valgymo laikas</label>
+                            <input type="time" id="canteenTimeInput" class="form-input" value="12:30">
+                        </div>
+
+                        <div class="cd-control">
+                            <label for="canteenPortionSelect">🍽️ Suvalgyta porcijos dalis</label>
+                            <select id="canteenPortionSelect" class="form-select">
+                                <option value="1">Visa porcija (100%)</option>
+                                <option value="0.75">Trys ketvirtadaliai (75%)</option>
+                                <option value="0.5">Pusė porcijos (50%)</option>
+                                <option value="0.25">Ketvirtadalis (25%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="canteen-diary-preview" id="canteenDiaryPreview">
+                        <!-- Dinamiškai rodoma pasirinktų patiekalų suvestinė ir perskaičiuotos kalorijos -->
+                    </div>
+                </div>
+
+                <!-- ESAMI PATOGŪS DIENŲ SKIRTUKAI (TABS) - NEKEISTI -->
+                <div class="day-tabs-bar" id="dayTabsBar" role="tablist" aria-label="Savaitės dienos pasirinkimas">
+                    <button type="button" class="day-tab-btn active" data-day-tab="pirmadienis" role="tab" aria-selected="true" title="Rodyti Pirmadienio patiekalus">
+                        <span class="day-tab-title">1. Pirmadienis</span>
+                        <span class="day-tab-badge" id="tab-badge-pirmadienis">Neužpildyta</span>
+                    </button>
+                    <button type="button" class="day-tab-btn" data-day-tab="antradienis" role="tab" aria-selected="false" title="Rodyti Antradienio patiekalus">
+                        <span class="day-tab-title">2. Antradienis</span>
+                        <span class="day-tab-badge" id="tab-badge-antradienis">Neužpildyta</span>
+                    </button>
+                    <button type="button" class="day-tab-btn" data-day-tab="treciadienis" role="tab" aria-selected="false" title="Rodyti Trečiadienio patiekalus">
+                        <span class="day-tab-title">3. Trečiadienis</span>
+                        <span class="day-tab-badge" id="tab-badge-treciadienis">Neužpildyta</span>
+                    </button>
+                    <button type="button" class="day-tab-btn" data-day-tab="ketvirtadienis" role="tab" aria-selected="false" title="Rodyti Ketvirtadienio patiekalus">
+                        <span class="day-tab-title">4. Ketvirtadienis</span>
+                        <span class="day-tab-badge" id="tab-badge-ketvirtadienis">Neužpildyta</span>
+                    </button>
+                    <button type="button" class="day-tab-btn" data-day-tab="penktadienis" role="tab" aria-selected="false" title="Rodyti Penktadienio patiekalus">
+                        <span class="day-tab-title">5. Penktadienis</span>
+                        <span class="day-tab-badge" id="tab-badge-penktadienis">Neužpildyta</span>
+                    </button>
+                    <button type="button" class="day-tab-all-btn" id="toggleAllDaysViewBtn" title="Perjungti: rodyti visas dienas vienu metu arba po vieną">
+                        <span id="allDaysBtnText">👁️ Visos dienos</span>
+                    </button>
+                </div>
+
+                <!-- ESAMOS PENKIŲ DIENŲ KORTELĖS (Sugeneruojamos / valdomos per js/app.js) -->
+                <div class="days-cards-grid" id="daysCardsContainer">
+                    <!-- Kortelės Pirmadienis–Penktadienis įterpiamos čia -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SKILTIS 2: KITAS MAISTAS + AI MAISTO ANALIZĖ (TEKSTAS IR NUOTRAUKA)
+             ===================================================================== -->
+        <section class="tracker-section app-view-section hidden" id="view-kitas-maistas" data-view="kitas-maistas">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 22px;">
+                    <div>
+                        <span class="section-eyebrow">Maisto dienoraščio papildymas</span>
+                        <h2 class="section-title">Kitas maistas ir AI analizė</h2>
+                        <p class="section-desc">
+                            Pridėkite namie ar kitur suvalgytą maistą: įveskite vieną produktą, kelis produktus su gramais arba įkelkite maisto nuotrauką. Prieš išsaugant visus skaičius galėsite pataisyti.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Žmogaus, datos, valgymo ir LAIKO pasirinkimas -->
+                <div class="tracker-card other-food-context-card">
+                    <div class="context-grid-4">
+                        <div class="form-group">
+                            <label for="otherFoodPersonSelect">👤 Kam priskirti maistą?</label>
+                            <div class="cd-person-row">
+                                <select id="otherFoodPersonSelect" class="form-select"></select>
+                                <button type="button" class="btn btn-outline btn-sm" id="otherFoodAddPersonBtn">+ Naujas</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="otherFoodDateInput">📆 Data</label>
+                            <input type="date" id="otherFoodDateInput" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="otherFoodMealSelect">🍽️ Valgymas</label>
+                            <select id="otherFoodMealSelect" class="form-select">
+                                <option value="pusryciai">🌅 Pusryčiai</option>
+                                <option value="pietus">🍽️ Pietūs</option>
+                                <option value="vakariene">🌙 Vakarienė</option>
+                                <option value="uzkandziai">🍎 Užkandžiai</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="otherFoodTimeInput">🕒 Kada valgei? (laikas)</label>
+                            <input type="time" id="otherFoodTimeInput" class="form-input" value="12:30">
+                        </div>
+                    </div>
+                    <div class="time-presets-row">
+                        <span class="quick-label">Greitas laikas:</span>
+                        <button type="button" class="time-preset-btn" data-time-preset="07:45" data-meal-preset="pusryciai">🌅 07:45 Rytas</button>
+                        <button type="button" class="time-preset-btn" data-time-preset="12:30" data-meal-preset="pietus">☀️ 12:30 Pietūs</button>
+                        <button type="button" class="time-preset-btn" data-time-preset="16:00" data-meal-preset="uzkandziai">🌤️ 16:00 Popietė</button>
+                        <button type="button" class="time-preset-btn" data-time-preset="19:00" data-meal-preset="vakariene">🌆 19:00 Vakarienė</button>
+                        <button type="button" class="time-preset-btn" data-time-preset="22:00" data-meal-preset="uzkandziai">🌙 22:00 Vėlus vakaras</button>
+                    </div>
+                </div>
+
+                <!-- Įvedimo kortelė: Tekstas + Greita paieška + Nuotrauka -->
+                <div class="other-food-input-grid">
+                    <!-- Kairė pusė: Tekstinis įvedimas -->
+                    <div class="tracker-card">
+                        <div class="card-head-row">
+                            <h3>✍️ Įveskite maistą tekstu</h3>
+                            <span class="badge-soft">Keli produktai vienu metu</span>
+                        </div>
+                        <p class="muted-hint">
+                            Galite įrašyti tik pavadinimą, pavadinimą su gramais arba visą valgį vienu sakiniu, pvz.:
+                            <em>„200 g vištienos krūtinėlės, 150 g virtų ryžių ir 100 g agurkų.“</em>
+                        </p>
+                        <textarea id="otherFoodTextInput" class="form-textarea" rows="4" placeholder="Pvz.: 200 g vištienos krūtinėlės, 150 g virtų ryžių ir 100 g agurkų."></textarea>
+
+                        <div class="quick-examples-row">
+                            <span class="quick-label">Pavyzdžiai:</span>
+                            <button type="button" class="example-pill-btn" data-food-example="200 g vištienos krūtinėlės, 150 g virtų ryžių ir 100 g agurkų.">Vištiena + ryžiai</button>
+                            <button type="button" class="example-pill-btn" data-food-example="1 cinamoninė bandelė ir 330 ml kolos">Cinamoninė bandelė + kola</button>
+                            <button type="button" class="example-pill-btn" data-food-example="cheeseburgeris ir 130 g gruzdintų bulvyčių fri">Cheeseburger + fri</button>
+                            <button type="button" class="example-pill-btn" data-food-example="1 submarinas">Submarinas</button>
+                        </div>
+
+                        <!-- GARNYRŲ IR PRIEDŲ PASIRINKIMAS PRIE PATIEKALO -->
+                        <div class="side-dishes-picker" id="sideDishesPicker">
+                            <div class="side-picker-head">
+                                <span>🌾 Pridėti garnyrą, daržovių ar priedą prie patiekalo (pasirinktinai):</span>
+                                <span class="side-selected-count hidden" id="selectedSidesCountBadge">0 pasirinkta</span>
+                            </div>
+                            <div class="side-chips-grid" id="sideChipsGrid">
+                                <button type="button" class="side-chip-btn" data-side-name="Virti grikiai" data-side-grams="150">🌾 Grikiai (150 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Virti ryžiai (balti)" data-side-grams="150">🍚 Ryžiai (150 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Virti rudieji ryžiai" data-side-grams="150">🌾 Rudieji ryžiai (150 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Virtos bulvės" data-side-grams="150">🥔 Virtos bulvės (150 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Bulvių košė" data-side-grams="150">🥔 Bulvių košė (150 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Virti makaronai" data-side-grams="150">🍝 Makaronai (150 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Gruzdintos bulvytės (fri)" data-side-grams="130">🍟 Bulvytės fri (130 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Ruginė duona" data-side-grams="40">🍞 Ruginė duona (40 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Šviežių daržovių salotos" data-side-grams="120">🥗 Salotos (120 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Agurkai (švieži)" data-side-grams="100">🥒 Agurkai (100 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Pomidorai (švieži)" data-side-grams="100">🍅 Pomidorai (100 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Brokoliai (virti / garuose)" data-side-grams="100">🥦 Brokoliai (100 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Kečupas (pomidorų padažas)" data-side-grams="20">🥫 Kečupas (20 g)</button>
+                                <button type="button" class="side-chip-btn" data-side-name="Majonezas / česnakinis padažas" data-side-grams="20">🥣 Majonezas / padažas (20 g)</button>
+                            </div>
+                        </div>
+
+                        <div class="other-food-actions-row">
+                            <button type="button" class="btn btn-primary" id="analyzeFoodDbBtn">
+                                <span>📊</span>
+                                <span>Apskaičiuoti (duomenų bazė)</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="analyzeFoodAiBtn">
+                                <span>🤖</span>
+                                <span>Analizuoti su AI</span>
+                            </button>
+                        </div>
+
+                        <!-- Greita produktų paieška iš patikimos DB -->
+                        <div class="db-quick-search-box">
+                            <label for="dbFoodSearchInput">🔍 Greita paieška patikimoje produktų bazėje (100 g):</label>
+                            <input type="text" id="dbFoodSearchInput" class="form-input" placeholder="Pradėkite rašyti produkto pavadinimą, pvz.: varškė, lašiša, obuolys...">
+                            <div class="db-search-results" id="dbFoodSearchResults"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dešinė pusė: Maisto nuotraukos įkėlimas -->
+                    <div class="tracker-card">
+                        <div class="card-head-row">
+                            <h3>📷 Įkelkite maisto nuotrauką</h3>
+                            <span class="badge-soft badge-ai">AI vaizdo atpažinimas</span>
+                        </div>
+                        <p class="muted-hint">
+                            Nufotografuokite arba įkelkite patiekalo nuotrauką – dirbtinis intelektas atpažins produktus, apytiksliai įvertins porcijas ir apskaičiuos maistinę vertę.
+                        </p>
+
+                        <label class="photo-upload-dropzone" id="foodPhotoDropzone" for="foodPhotoInput">
+                            <input type="file" id="foodPhotoInput" accept="image/*" class="hidden-file-input">
+                            <div class="dropzone-placeholder" id="photoPlaceholder">
+                                <span class="dropzone-icon">📸</span>
+                                <strong>Pasirinkite arba nufotografuokite maistą</strong>
+                                <span>JPG, PNG arba WEBP (iki 8 MB)</span>
+                            </div>
+                            <img id="foodPhotoPreview" class="photo-preview-img hidden" alt="Įkelto maisto nuotrauka">
+                        </label>
+
+                        <div class="photo-actions-row">
+                            <button type="button" class="btn btn-outline btn-sm hidden" id="clearFoodPhotoBtn">🗑️ Pašalinti nuotrauką</button>
+                            <button type="button" class="btn btn-primary" id="analyzePhotoAiBtn">
+                                <span>🤖</span>
+                                <span>Atpažinti maistą nuotraukoje (AI)</span>
+                            </button>
+                        </div>
+
+                        <div class="info-callout" id="photoAiInfoBox">
+                            <span>ℹ️</span>
+                            <span>Nuotraukų atpažinimui naudojamas saugus serverio AI API. Prieš išsaugant visus kiekius ir maistines vertes galėsite patikrinti bei pataisyti.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analizės būsenos juosta -->
+                <div class="tracker-card hidden" id="otherFoodLoadingBox">
+                    <div class="inline-loading-row">
+                        <div class="mini-spinner"></div>
+                        <div>
+                            <strong>Analizuojamas maistas...</strong>
+                            <p class="muted-hint" style="margin:0;">Atpažįstami produktai, nustatomi kiekiai gramais ir skaičiuojama maistinė vertė.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALIZĖS REZULTATŲ PERŽIŪRA IR REDAGAVIMAS PRIEŠ IŠSAUGANT -->
+                <div class="tracker-card hidden" id="otherFoodReviewCard">
+                    <div class="card-head-row">
+                        <div>
+                            <h3>✅ Peržiūrėkite ir (jei reikia) pataisykite prieš išsaugant</h3>
+                            <p class="muted-hint" id="otherFoodReviewMeta" style="margin:2px 0 0;">Pakeitus gramus, maistinė vertė perskaičiuojama automatiškai.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" id="addEmptyReviewRowBtn">➕ Pridėti eilutę</button>
+                    </div>
+
+                    <div id="otherFoodReviewNotice" class="warning-callout hidden"></div>
+
+                    <div class="review-table-wrap">
+                        <table class="review-food-table">
+                            <thead>
+                                <tr>
+                                    <th>Produktas</th>
+                                    <th>Kiekis (g/ml)</th>
+                                    <th>Kcal</th>
+                                    <th>Baltymai (g)</th>
+                                    <th>Angliav. (g)</th>
+                                    <th>Riebalai (g)</th>
+                                    <th>Skaidulos (g)</th>
+                                    <th>Cukrus (g)</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="otherFoodReviewTbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="review-summary-footer">
+                        <div class="review-totals-strip" id="otherFoodReviewTotals"></div>
+                        <div class="review-footer-btns">
+                            <button type="button" class="btn btn-outline" id="cancelOtherFoodReviewBtn">Išvalyti</button>
+                            <button type="button" class="btn btn-primary btn-lg" id="saveOtherFoodToDiaryBtn">
+                                <span>💾</span>
+                                <span>Išsaugoti į maisto dienoraštį</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SKILTIS 3: ŽMONĖS (PROFILIAI, ASMENINĖ STATISTIKA, POREIKIAI, AI PATARĖJAS)
+             ===================================================================== -->
+        <section class="tracker-section app-view-section hidden" id="view-zmones" data-view="zmones">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 22px;">
+                    <div>
+                        <span class="section-eyebrow">Žmonių valdymas ir asmeninė statistika</span>
+                        <h2 class="section-title">Žmonių profiliai ir maisto dienoraščiai</h2>
+                        <p class="section-desc">
+                            Kiekvienas žmogus turi visiškai atskirą maisto dienoraštį, vandens sekimą, statistiką, mitybos poreikių įvertinimą ir asmeninį AI patarėją.
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" id="openAddPersonModalBtn">
+                        <span>➕</span>
+                        <span>Pridėti naują žmogų</span>
+                    </button>
+                </div>
+
+                <!-- Žmonių sąrašo kortelės -->
+                <div class="people-cards-grid" id="peopleCardsGrid">
+                    <!-- Dinamiškai generuojamos profilių kortelės -->
+                </div>
+
+                <!-- Tuščia būsena, jei dar nėra žmonių -->
+                <div class="tracker-card empty-people-state hidden" id="emptyPeopleState">
+                    <div class="empty-state-icon">👥</div>
+                    <h3>Dar nėra sukurta nė vieno žmogaus profilio</h3>
+                    <p>Sukurkite pirmąjį profilį, kad galėtumėte kaupti atskirą maisto dienoraštį, perkelti mokyklos valgyklos patiekalus ir matyti asmeninę statistiką.</p>
+                    <button type="button" class="btn btn-primary btn-lg" id="emptyStateAddPersonBtn">➕ Sukurti pirmąjį profilį</button>
+                </div>
+
+                <!-- AKTYVAUS ŽMOGAUS DETALI STATISTIKA, DIENORAŠTIS, POREIKIAI IR AI PATARĖJAS -->
+                <div class="person-workspace hidden" id="personWorkspace">
+                    <!-- Aktyvaus žmogaus antraštė + sub-navigacija -->
+                    <div class="person-hero-card">
+                        <div class="person-hero-left">
+                            <div class="person-avatar-lg" id="pwAvatar">?</div>
+                            <div>
+                                <div class="person-name-row">
+                                    <h3 id="pwFullName">–</h3>
+                                    <span class="age-group-badge" id="pwAgeGroupBadge">–</span>
+                                </div>
+                                <p class="person-meta-line" id="pwMetaLine">–</p>
+                            </div>
+                        </div>
+                        <div class="person-hero-actions">
+                            <button type="button" class="btn btn-outline btn-sm" id="pwEditProfileBtn">✏️ Redaguoti profilį</button>
+                            <button type="button" class="btn btn-danger-soft btn-sm" id="pwDeleteProfileBtn">🗑️ Ištrinti</button>
+                        </div>
+                    </div>
+
+                    <!-- Vidiniai žmogaus profilio skirtukai -->
+                    <div class="person-subtabs" role="tablist">
+                        <button type="button" class="person-subtab-btn active" data-subtab="statistika" role="tab">📊 Statistika ir dienoraštis</button>
+                        <button type="button" class="person-subtab-btn" data-subtab="poreikiai" role="tab">🧮 Mitybos poreikiai</button>
+                        <button type="button" class="person-subtab-btn" data-subtab="ai-patarejas" role="tab">🤖 AI mitybos patarėjas</button>
+                    </div>
+
+                    <!-- SUBTAB 1: STATISTIKA IR DIENORAŠTIS -->
+                    <div class="person-subpanel" id="subpanel-statistika">
+                        <!-- Datos pasirinkimas -->
+                        <div class="date-nav-bar">
+                            <div class="date-nav-controls">
+                                <button type="button" class="btn btn-outline btn-sm" id="statsPrevDayBtn" title="Ankstesnė diena">◀ Ankstesnė</button>
+                                <input type="date" id="statsDateInput" class="form-input date-picker-compact">
+                                <button type="button" class="btn btn-outline btn-sm" id="statsNextDayBtn" title="Kita diena">Kita ▶</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="statsTodayBtn">Šiandien</button>
+                            </div>
+                            <div class="quick-log-links">
+                                <button type="button" class="btn btn-outline btn-sm" id="goCanteenFromStatsBtn">🍽️ + Iš valgyklos</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="goOtherFoodFromStatsBtn">🥗 + Kitas maistas</button>
+                            </div>
+                        </div>
+
+                        <!-- Dienos rodikliai su progreso juostomis -->
+                        <div class="stats-kpi-grid" id="dailyStatsKpiGrid"></div>
+
+                        <!-- Vandens sekimas + Makroelementų grafikas -->
+                        <div class="stats-two-col">
+                            <!-- Vandens kortelė -->
+                            <div class="tracker-card water-card">
+                                <div class="card-head-row">
+                                    <h4>💧 Vandens kiekis šiandien</h4>
+                                    <strong id="waterTotalLabel">0 ml</strong>
+                                </div>
+                                <div class="progress-track-lg">
+                                    <div class="progress-fill-water" id="waterProgressBar" style="width: 0%"></div>
+                                </div>
+                                <p class="muted-hint" id="waterGoalHint" style="margin: 8px 0 14px;">Orientacinė dienos norma: –</p>
+                                <div class="water-btns-row">
+                                    <button type="button" class="btn btn-outline btn-sm" data-water-delta="200">+200 ml</button>
+                                    <button type="button" class="btn btn-outline btn-sm" data-water-delta="250">+250 ml</button>
+                                    <button type="button" class="btn btn-outline btn-sm" data-water-delta="500">+500 ml</button>
+                                    <button type="button" class="btn btn-danger-soft btn-sm" data-water-delta="-250">-250 ml</button>
+                                </div>
+                            </div>
+
+                            <!-- Makroelementų proporcijos (SVG diagrama) -->
+                            <div class="tracker-card macro-chart-card">
+                                <div class="card-head-row">
+                                    <h4>🥧 Energijos pasiskirstymas (makroelementai)</h4>
+                                </div>
+                                <div class="macro-chart-body" id="macroDonutContainer"></div>
+                            </div>
+                        </div>
+
+                        <!-- Dienos valgių dienoraštis (kiekvieno valgio maistinė vertė) -->
+                        <div class="tracker-card">
+                            <div class="card-head-row">
+                                <h4>📒 Dienos maisto dienoraštis (kiekvieno valgio vertė)</h4>
+                                <span class="badge-soft" id="diaryDayMealsCount">0 įrašų</span>
+                            </div>
+                            <div class="diary-meals-list" id="diaryMealsList"></div>
+                        </div>
+
+                        <!-- Savaitės ir mėnesio statistika -->
+                        <div class="tracker-card">
+                            <div class="card-head-row">
+                                <div>
+                                    <h4>📈 Savaitės ir mėnesio statistika</h4>
+                                    <p class="muted-hint" id="trendSummaryText" style="margin:2px 0 0;">Vidutiniai suvartojimo rodikliai pasirinktu laikotarpiu.</p>
+                                </div>
+                                <div class="period-toggle-group">
+                                    <button type="button" class="period-btn active" data-trend-period="7">Savaitė (7 d.)</button>
+                                    <button type="button" class="period-btn" data-trend-period="30">Mėnuo (30 d.)</button>
+                                </div>
+                            </div>
+                            <div class="trend-averages-row" id="trendAveragesRow"></div>
+                            <div class="trend-chart-container" id="trendBarChartContainer"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB 2: MITYBOS POREIKIŲ SKAIČIUOKLĖ -->
+                    <div class="person-subpanel hidden" id="subpanel-poreikiai">
+                        <div class="tracker-card" id="nutritionNeedsContainer">
+                            <!-- Dinamiškai generuojama pagal amžių (<18 vs >=18) -->
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB 3: AI MITYBOS PATARĖJAS -->
+                    <div class="person-subpanel hidden" id="subpanel-ai-patarejas">
+                        <div class="tracker-card advisor-intro-card">
+                            <div class="advisor-intro-top">
+                                <div>
+                                    <h3>🤖 Asmeninis AI mitybos patarėjas</h3>
+                                    <p class="muted-hint">
+                                        Analizuoja tik šio žmogaus užfiksuotą maisto dienoraštį (šiandien ir paskutinių 7 dienų suvestinę). Asmens tapatybės duomenys (vardas, pavardė, gimimo data) AI paslaugai <strong>nesiunčiami</strong>.
+                                    </p>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-lg" id="runAiAdvisorBtn">
+                                    <span>✨</span>
+                                    <span>Gauti AI mitybos patarimus</span>
+                                </button>
+                            </div>
+                            <div class="privacy-note-bar">
+                                <span>🔒</span>
+                                <span>Privatumo apsauga: į AI siunčiama tik anonimizuota amžiaus grupė, aktyvumo lygis ir užfiksuoti maisto duomenys. Ši priemonė nediagnozuoja ligų ir nepakeičia gydytojo konsultacijos.</span>
+                            </div>
+                        </div>
+
+                        <div class="tracker-card hidden" id="advisorLoadingBox">
+                            <div class="inline-loading-row">
+                                <div class="mini-spinner"></div>
+                                <div>
+                                    <strong>AI patarėjas analizuoja užfiksuotą maisto dienoraštį...</strong>
+                                    <p class="muted-hint" style="margin:0;">Vertinama mitybos įvairovė, baltymų, skaidulų ir daržovių kiekis bei rengiamos idėjos kitiems valgiams.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="advisorResultsContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALAS: PRIDĖTI / REDAGUOTI ŽMOGŲ -->
+    <div class="modal-backdrop hidden" id="personModal" role="dialog" aria-modal="true" aria-labelledby="personModalTitle">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3 id="personModalTitle">👤 Pridėti naują žmogų</h3>
+                <button type="button" class="modal-close-btn" id="closePersonModalBtn" aria-label="Uždaryti">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="personForm" onsubmit="return false;">
+                    <input type="hidden" id="personEditId" value="">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="personFirstNameInput">Vardas *</label>
+                            <input type="text" id="personFirstNameInput" class="form-input" placeholder="Pvz.: Jonas" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="personLastNameInput">Pavardė *</label>
+                            <input type="text" id="personLastNameInput" class="form-input" placeholder="Pvz.: Jonaitis" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="personBirthDateInput">Gimimo data (neprivaloma, jei įvedate amžių)</label>
+                            <input type="date" id="personBirthDateInput" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="personAgeInput">Arba amžius (metais) *</label>
+                            <input type="number" id="personAgeInput" class="form-input" min="3" max="110" placeholder="Pvz.: 15">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="personHeightInput">Ūgis (cm) *</label>
+                            <input type="number" id="personHeightInput" class="form-input" min="80" max="240" placeholder="Pvz.: 172" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="personWeightInput">Svoris (kg) *</label>
+                            <input type="number" id="personWeightInput" class="form-input" min="15" max="250" step="0.1" placeholder="Pvz.: 62" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="personGenderSelect">Lytis (naudojama tik suaugusiųjų skaičiuoklei)</label>
+                            <select id="personGenderSelect" class="form-select">
+                                <option value="nenurodyta">Nenurodyta</option>
+                                <option value="moteris">Moteris</option>
+                                <option value="vyras">Vyras</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="personActivitySelect">Fizinio aktyvumo lygis *</label>
+                            <select id="personActivitySelect" class="form-select">
+                                <option value="zemas">Žemas (daugiausia sėdimas darbas / pamokos)</option>
+                                <option value="vidutinis" selected>Vidutinis (lengvas judėjimas / 2–3 treniruotės per sav.)</option>
+                                <option value="aukstas">Aukštas (aktyvus sportas 4–5 kartus per sav.)</option>
+                                <option value="labai_aukstas">Labai aukštas (intensyvios treniruotės kasdien)</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelPersonModalBtn">Atšaukti</button>
+                <button type="button" class="btn btn-primary" id="savePersonBtn">💾 Išsaugoti profilį</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALAS: AI API KONFIGŪRACIJA (SERVERIO PUSĖJE) -->
+    <div class="modal-backdrop hidden" id="apiConfigModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3 id="apiModalTitle">🤖 Dirbtinio intelekto API nustatymai (serveryje)</h3>
+                <button type="button" class="modal-close-btn" id="closeApiModalBtn" aria-label="Uždaryti">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-status-banner" id="modalApiStatusBanner">Tikrinama serverio būsena...</div>
+                <p class="modal-desc">
+                    API raktas saugomas <strong>tik serverio pusėje</strong> (<code>.env</code> faile) ir niekada nėra įrašomas į naršyklės kodą.
+                </p>
+                <div class="form-group">
+                    <label for="modalProviderSelect">AI tiekėjas</label>
+                    <select id="modalProviderSelect" class="form-select">
+                        <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
+                        <option value="openai">OpenAI API (gpt-4o-mini)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modalApiKeyInput">Serverio API raktas</label>
+                    <input type="password" id="modalApiKeyInput" class="form-input" placeholder="Įklijuokite Gemini arba OpenAI API raktą..." autocomplete="off">
+                </div>
+                <div class="modal-help-box">
+                    <strong>Kaip paleisti serverį?</strong>
+                    <ol>
+                        <li>Projekto aplanke paleiskite <code>paleisti-serveri.bat</code> (Windows) arba <code>node server.js</code>.</li>
+                        <li>Atidarykite svetainę adresu <code>http://localhost:8080</code>.</li>
+                    </ol>
+                </div>
+                <p class="inline-key-feedback" id="modalKeyFeedback"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelApiModalBtn">Uždaryti</button>
+                <button type="button" class="btn btn-primary" id="saveModalApiKeyBtn">Išsaugoti serveryje</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pranešimų juostelė (Toast) -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/foodDb.js"></script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>

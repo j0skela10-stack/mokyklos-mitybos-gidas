@@ -1,0 +1,4335 @@
+/* ============================================================================
+   „Mokyklos mitybos gidas“ – Stilių sistema
+   STEAM projektas: Pijus, Ignas ir Dominykas
+   Spalvų gama: švelni žalia, balta ir šviesiai geltona
+   ============================================================================ */
+
+:root {
+    --green-900: #163A2A;
+    --green-800: #1E4E38;
+    --green-700: #266549;
+    --green-600: #2E7D5B;
+    --green-500: #40916C;
+    --green-400: #52B788;
+    --green-200: #B7E4C7;
+    --green-100: #D8F3DC;
+    --green-50: #F1FAF4;
+
+    --yellow-700: #B45309;
+    --yellow-600: #D97706;
+    --yellow-500: #F59E0B;
+    --yellow-300: #FDE047;
+    --yellow-200: #FDE68A;
+    --yellow-100: #FEF9C3;
+    --yellow-50: #FFFDF2;
+
+    --white: #FFFFFF;
+    --bg-page: #F8FCF9;
+    --slate-900: #14261D;
+    --slate-700: #334E40;
+    --slate-600: #4B6658;
+    --slate-500: #647F70;
+    --slate-300: #CBDAD1;
+    --slate-200: #E2ECE6;
+
+    --danger-600: #DC2626;
+    --danger-100: #FEE2E2;
+    --danger-50: #FEF2F2;
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+
+    --shadow-sm: 0 2px 8px rgba(22, 58, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(22, 58, 42, 0.07);
+    --shadow-lg: 0 16px 40px rgba(22, 58, 42, 0.10);
+    --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--slate-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.print-only-header {
+    display: none;
+}
+
+/* ============================================================================
+   1. HEADER IR NAVIGACIJA
+   ============================================================================ */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--green-100);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 74px;
+    gap: 16px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--green-900);
+}
+
+.brand-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    transition: var(--transition);
+}
+
+.brand-logo:hover .brand-icon-wrap {
+    transform: rotate(-5deg) scale(1.04);
+    background: var(--yellow-100);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--green-900);
+    line-height: 1.2;
+}
+
+.brand-authors {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green-600);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--slate-700);
+    font-weight: 600;
+    font-size: 0.94rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: var(--green-50);
+    color: var(--green-700);
+}
+
+.api-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--green-200);
+    background: var(--white);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--slate-700);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.api-status-pill:hover {
+    background: var(--yellow-50);
+    border-color: var(--yellow-500);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--yellow-500);
+}
+
+.status-dot.online {
+    background: #16A34A;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.status-dot.offline {
+    background: var(--yellow-500);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+/* ============================================================================
+   2. MYGTUKAI (BUTTONS)
+   ============================================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-lg {
+    padding: 13px 22px;
+    font-size: 1rem;
+    border-radius: 14px;
+}
+
+.btn-xl {
+    padding: 15px 28px;
+    font-size: 1.06rem;
+    border-radius: 16px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--green-600), var(--green-700));
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(46, 125, 91, 0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--green-500), var(--green-600));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(46, 125, 91, 0.32);
+}
+
+.btn-secondary {
+    background: var(--yellow-100);
+    color: var(--green-900);
+    border-color: var(--yellow-200);
+}
+
+.btn-secondary:hover {
+    background: var(--yellow-200);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: var(--white);
+    color: var(--green-800);
+    border-color: var(--green-200);
+}
+
+.btn-outline:hover {
+    background: var(--green-50);
+    border-color: var(--green-400);
+}
+
+.btn-danger-soft {
+    background: var(--danger-50);
+    color: var(--danger-600);
+    border-color: var(--danger-100);
+}
+
+.btn-danger-soft:hover {
+    background: var(--danger-100);
+}
+
+/* ============================================================================
+   3. HERO SKILTIS
+   ============================================================================ */
+
+.hero-section {
+    padding: 52px 0 44px;
+    background: radial-gradient(circle at 85% 20%, var(--yellow-100) 0%, rgba(254, 249, 195, 0) 45%),
+                radial-gradient(circle at 12% 80%, var(--green-100) 0%, rgba(216, 243, 220, 0) 50%),
+                linear-gradient(180deg, var(--white) 0%, var(--bg-page) 100%);
+    border-bottom: 1px solid var(--green-100);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--yellow-100);
+    border: 1px solid var(--yellow-200);
+    color: var(--green-900);
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 3.6vw, 3.05rem);
+    font-weight: 800;
+    color: var(--green-900);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+    color: var(--slate-700);
+    font-weight: 500;
+    max-width: 580px;
+    margin-bottom: 28px;
+}
+
+.hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.hero-principles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.principle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    background: var(--white);
+    border: 1px solid var(--green-100);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--slate-700);
+    box-shadow: var(--shadow-sm);
+}
+
+.chip-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--green-100);
+    color: var(--green-700);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.illustration-card {
+    position: relative;
+    background: var(--white);
+    padding: 14px;
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--green-100);
+    box-shadow: var(--shadow-lg);
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+.food-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.illustration-floating-tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    background: var(--white);
+    border: 1.5px solid var(--green-200);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--green-900);
+    box-shadow: var(--shadow-md);
+}
+
+.tag-top {
+    top: -12px;
+    left: 20px;
+    background: var(--yellow-50);
+    border-color: var(--yellow-200);
+}
+
+.tag-bottom {
+    bottom: -12px;
+    right: 20px;
+    background: var(--green-50);
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ============================================================================
+   4. ŽINGSNIŲ JUOSTA (STEPS STRIP)
+   ============================================================================ */
+
+.steps-strip {
+    padding: 26px 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+}
+
+.step-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--yellow-100);
+    border: 1.5px solid var(--yellow-500);
+    color: var(--green-900);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-info h3 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 2px;
+}
+
+.step-info p {
+    font-size: 0.86rem;
+    color: var(--slate-600);
+}
+
+/* ============================================================================
+   5. SAVAITĖS MENIU ĮVEDIMO SKILTIS
+   ============================================================================ */
+
+.menu-input-section {
+    padding: 56px 0 40px;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-600);
+    background: var(--green-100);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    font-weight: 800;
+    color: var(--green-900);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.section-desc {
+    color: var(--slate-600);
+    max-width: 720px;
+    font-size: 0.98rem;
+}
+
+.save-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--white);
+    border: 1px solid var(--green-200);
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--green-800);
+}
+
+.save-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-500);
+}
+
+.menu-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--green-200);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+}
+
+.toolbar-status {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.days-counter {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--green-900);
+}
+
+.toolbar-hint {
+    font-size: 0.84rem;
+    color: var(--slate-600);
+}
+
+.toolbar-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ============================================================================
+   PATOGŪS DIENŲ SKIRTUKAI (TABS) - NEREIKIA SCROLLINTI
+   ============================================================================ */
+
+.day-tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) auto;
+    gap: 10px;
+    margin-bottom: 22px;
+    align-items: stretch;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248, 252, 249, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 10px 0;
+    scroll-margin-top: 8px;
+}
+
+.plate-section-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 4px 0 12px;
+}
+
+.plate-section-title span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+@media (max-width: 960px) {
+    .day-tabs-bar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .day-tabs-bar {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .day-tabs-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.day-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #1E293B;
+    text-align: center;
+    user-select: none;
+    font-family: inherit;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.day-tab-btn:hover {
+    border-color: #059669;
+    background: #ECFDF5;
+    color: #065F46;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.16);
+}
+
+.day-tab-btn.active {
+    background: #059669;
+    border-color: #047857;
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
+    transform: translateY(-2px);
+}
+
+.day-tab-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.day-tab-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #475569;
+    transition: all 0.18s ease;
+}
+
+.day-tab-btn.active .day-tab-badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+}
+
+.day-tab-btn.is-filled:not(.active) .day-tab-badge {
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+}
+
+.day-tab-all-btn {
+    grid-column: span 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 2px dashed #94A3B8;
+    background: #F8FAFC;
+    color: #475569;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.day-tab-all-btn:hover {
+    background: #F1F5F9;
+    border-color: #059669;
+    color: #059669;
+}
+
+.day-tab-all-btn.active {
+    background: #1E293B;
+    border-color: #0F172A;
+    color: #FFFFFF;
+    border-style: solid;
+}
+
+/* Paslėptos kortelės skirtukų režime */
+.day-card.hidden-day-card {
+    display: none !important;
+}
+
+/* Apatinė navigacija tarp dienų kortelės viduje */
+.day-card-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 2px solid #E2E8F0;
+    flex-wrap: wrap;
+}
+
+.day-step-indicator {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #64748B;
+    background: #F1F5F9;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.btn-day-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Penkių dienų kortelės */
+.days-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.day-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--green-100);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.day-card:focus-within {
+    border-color: var(--green-500);
+    box-shadow: 0 12px 32px rgba(46, 125, 91, 0.14);
+}
+
+.day-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 24px;
+    background: linear-gradient(90deg, var(--green-50) 0%, var(--yellow-50) 100%);
+    border-bottom: 1.5px solid var(--green-100);
+}
+
+.day-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.day-number-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--green-600);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-card-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.day-filled-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--green-200);
+    color: var(--slate-600);
+}
+
+.day-filled-badge.is-filled {
+    background: var(--yellow-100);
+    border-color: var(--yellow-500);
+    color: var(--green-900);
+}
+
+.day-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-day-action {
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--green-200);
+    background: var(--white);
+    color: var(--slate-700);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-day-action:hover {
+    background: var(--yellow-100);
+    border-color: var(--yellow-500);
+    color: var(--green-900);
+}
+
+.btn-day-clear:hover {
+    background: var(--danger-50);
+    border-color: var(--danger-600);
+    color: var(--danger-600);
+}
+
+.day-card-body {
+    padding: 24px;
+}
+
+.fields-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.field-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    background: var(--bg-page);
+    border: 1.5px solid var(--green-100);
+    border-radius: 14px;
+    transition: var(--transition);
+}
+
+.field-item:focus-within {
+    background: var(--white);
+    border-color: var(--green-400);
+    box-shadow: var(--shadow-sm);
+}
+
+.field-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.field-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.field-count-pill {
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-800);
+}
+
+.multi-inputs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.multi-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.multi-item-index {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--yellow-100);
+    border: 1px solid var(--yellow-500);
+    color: var(--green-900);
+    font-size: 0.74rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-remove-item {
+    flex-shrink: 0;
+    width: 32px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--slate-300);
+    background: var(--white);
+    color: var(--slate-600);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-remove-item:hover {
+    background: var(--danger-50);
+    border-color: var(--danger-600);
+    color: var(--danger-600);
+}
+
+.btn-add-more-dish {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: 1.5px dashed var(--green-400);
+    background: var(--white);
+    color: var(--green-700);
+    font-family: inherit;
+    font-size: 0.81rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-add-more-dish:hover {
+    background: var(--yellow-100);
+    border-color: var(--yellow-600);
+    border-style: solid;
+    color: var(--green-900);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.93rem;
+    color: var(--slate-900);
+    background: var(--white);
+    border: 1.5px solid var(--slate-300);
+    border-radius: 10px;
+    padding: 9px 12px;
+    transition: var(--transition);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    outline: none;
+    background: var(--white);
+    border-color: var(--green-500);
+    box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.16);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #8CA195;
+}
+
+/* Didelis dienos teksto laukas (įklijavimui) */
+.day-paste-box {
+    background: var(--yellow-50);
+    border: 1.5px dashed var(--yellow-500);
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.day-paste-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.day-paste-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--green-900);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.day-paste-sub {
+    font-size: 0.81rem;
+    color: var(--slate-600);
+}
+
+.menu-bottom-actions {
+    margin-top: 32px;
+}
+
+.bottom-actions-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, var(--green-50) 0%, var(--yellow-100) 100%);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.bottom-actions-info h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 4px;
+}
+
+.bottom-actions-info p {
+    color: var(--slate-700);
+    max-width: 620px;
+    font-size: 0.95rem;
+}
+
+.bottom-actions-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ============================================================================
+   6. AI API NESUKONFIGŪRUOTA – INSTRUKCIJOS SKILTIS IR KROVIMAS
+   ============================================================================ */
+
+.api-setup-alert-section {
+    padding: 24px 0 40px;
+}
+
+.api-alert-card {
+    background: var(--white);
+    border: 2px solid var(--yellow-500);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+}
+
+.api-alert-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.api-alert-icon {
+    font-size: 2.2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--yellow-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.api-alert-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 6px;
+}
+
+.api-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.api-step-box {
+    background: var(--bg-page);
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-md);
+    padding: 20px;
+}
+
+.api-step-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--yellow-100);
+    color: var(--yellow-700);
+    margin-bottom: 10px;
+}
+
+.api-step-box h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 8px;
+}
+
+.api-step-box p {
+    font-size: 0.88rem;
+    color: var(--slate-700);
+    margin-bottom: 12px;
+}
+
+.code-snippet {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.83rem;
+    background: var(--green-900);
+    color: var(--yellow-100);
+    padding: 10px 12px;
+    border-radius: 9px;
+    overflow-x: auto;
+}
+
+.inline-key-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inline-key-feedback {
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* Krovimo būsena */
+.loading-section {
+    padding: 36px 0;
+}
+
+.loading-card {
+    background: var(--white);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-xl);
+    padding: 48px 32px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.spinner-ring {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--green-100);
+    border-top-color: var(--green-600);
+    border-right-color: var(--yellow-500);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    animation: spin 0.95s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-card h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 8px;
+}
+
+.loading-card p {
+    color: var(--slate-600);
+    max-width: 640px;
+    margin: 0 auto 20px;
+}
+
+.loading-checklist {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.loading-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--yellow-50);
+    border: 1px solid var(--yellow-200);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green-900);
+}
+
+/* ============================================================================
+   7. REZULTATŲ SKILTIS (A, B, C, D DALYS)
+   ============================================================================ */
+
+.results-section {
+    padding: 36px 0 60px;
+}
+
+.results-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 24px 28px;
+    background: var(--white);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+}
+
+.results-meta {
+    font-size: 0.9rem;
+    color: var(--slate-600);
+}
+
+.results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.result-block {
+    background: var(--white);
+    border: 2px solid var(--green-100);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+}
+
+.result-block-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1.5px solid var(--slate-200);
+}
+
+.block-letter {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-600), var(--green-800));
+    color: var(--white);
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.result-block-header h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.result-block-header p {
+    font-size: 0.92rem;
+    color: var(--slate-600);
+}
+
+/* A. Bendras savaitės įvertinimas */
+.overall-score-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.score-badge-card {
+    background: linear-gradient(160deg, var(--green-50) 0%, var(--yellow-100) 100%);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.score-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 6px solid var(--green-500);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.score-number {
+    font-size: 2.55rem;
+    font-weight: 800;
+    color: var(--green-900);
+    line-height: 1;
+}
+
+.score-max {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--slate-500);
+}
+
+.score-label {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--green-900);
+}
+
+.score-explanation-card {
+    background: var(--bg-page);
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.score-explanation-card h4 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.score-explanation-card p {
+    font-size: 1rem;
+    color: var(--slate-700);
+}
+
+.healthy-note-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--yellow-50);
+    border: 1px solid var(--yellow-200);
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--slate-700);
+}
+
+.pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.feedback-list-card {
+    padding: 22px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid;
+}
+
+.card-good {
+    background: var(--green-50);
+    border-color: var(--green-200);
+}
+
+.card-issues {
+    background: var(--yellow-50);
+    border-color: var(--yellow-200);
+}
+
+.feedback-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.feedback-card-title h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.styled-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.styled-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.94rem;
+    color: var(--slate-900);
+}
+
+.styled-list li::before {
+    content: "•";
+    position: absolute;
+    left: 6px;
+    font-weight: 800;
+    color: var(--green-600);
+}
+
+.sub-heading {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 14px;
+}
+
+.criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.criterion-card {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    border: 1px solid var(--slate-200);
+}
+
+.criterion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.criterion-name {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.criterion-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.pill-gerai {
+    background: var(--green-100);
+    color: var(--green-800);
+}
+
+.pill-vidutiniskai {
+    background: var(--yellow-100);
+    color: var(--yellow-700);
+}
+
+.pill-taisytina {
+    background: var(--danger-100);
+    color: var(--danger-600);
+}
+
+.criterion-comment {
+    font-size: 0.82rem;
+    color: var(--slate-600);
+}
+
+.facts-assumptions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.fact-box,
+.assumption-box {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--bg-page);
+    border: 1px solid var(--slate-200);
+}
+
+.fact-box h4,
+.assumption-box h4 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 10px;
+}
+
+/* B. Kiekvienos dienos analizė */
+.daily-analysis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.daily-analysis-card {
+    border: 1.5px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+}
+
+.daily-analysis-head {
+    padding: 14px 22px;
+    background: linear-gradient(90deg, var(--green-50) 0%, var(--yellow-50) 100%);
+    border-bottom: 1px solid var(--green-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.daily-analysis-head h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.daily-analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 20px 22px;
+}
+
+.daily-point-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    border: 1px solid var(--slate-200);
+}
+
+.daily-point-box h5 {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--green-800);
+    margin-bottom: 8px;
+}
+
+.daily-example-banner {
+    margin: 0 22px 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--yellow-50);
+    border: 1.5px solid var(--yellow-200);
+}
+
+.daily-example-banner strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--green-900);
+    margin-bottom: 4px;
+}
+
+.daily-example-banner p {
+    font-size: 0.94rem;
+    color: var(--slate-900);
+    font-weight: 600;
+}
+
+/* C. Konkretūs pakeitimai */
+.changes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.change-card {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-page);
+    border: 1.5px solid var(--green-200);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.change-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.change-category {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+.change-day {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--slate-600);
+}
+
+.change-original {
+    font-size: 0.86rem;
+    color: var(--slate-600);
+    padding: 8px 12px;
+    background: var(--white);
+    border-radius: 8px;
+    border-left: 3px solid var(--slate-300);
+}
+
+.change-proposal {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--green-900);
+    padding: 10px 12px;
+    background: var(--yellow-50);
+    border-radius: 8px;
+    border-left: 3px solid var(--green-600);
+}
+
+.change-why {
+    font-size: 0.86rem;
+    color: var(--slate-700);
+}
+
+/* D. Patobulintas penkių dienų meniu */
+.legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 12px 18px;
+    background: var(--bg-page);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--slate-700);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-status {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.status-palikta {
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+.status-pakeista {
+    background: var(--yellow-200);
+    color: var(--green-900);
+}
+
+.status-prideta {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.improved-week-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.improved-day-card {
+    border: 1.5px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.improved-day-header {
+    padding: 14px 22px;
+    background: var(--green-600);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.improved-dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--white);
+}
+
+.improved-dish-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    border: 1px solid var(--slate-200);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.improved-dish-box.is-changed {
+    background: var(--yellow-50);
+    border-color: var(--yellow-500);
+}
+
+.improved-dish-box.is-added {
+    background: #F0F9FF;
+    border-color: #93C5FD;
+}
+
+.dish-box-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.dish-cat-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--slate-600);
+}
+
+.dish-new-val {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.dish-old-val {
+    font-size: 0.8rem;
+    color: var(--slate-500);
+    text-decoration: line-through;
+}
+
+.dish-reason {
+    font-size: 0.81rem;
+    color: var(--slate-700);
+}
+
+/* ============================================================================
+   8. APIE PROJEKTĄ (7 DALIS)
+   ============================================================================ */
+
+.about-section {
+    padding: 44px 0 68px;
+}
+
+.about-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    padding: 36px;
+    background: linear-gradient(135deg, var(--white) 0%, var(--green-50) 65%, var(--yellow-50) 100%);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.about-quote {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--green-900);
+    background: var(--white);
+    padding: 20px 24px;
+    border-left: 5px solid var(--green-600);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    margin: 16px 0 26px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.team-member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--white);
+    border: 1px solid var(--green-200);
+    border-radius: 14px;
+}
+
+.member-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--yellow-100);
+    border: 1.5px solid var(--yellow-500);
+    color: var(--green-900);
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.team-member h4 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.team-member span {
+    font-size: 0.78rem;
+    color: var(--slate-600);
+}
+
+.about-side-box {
+    background: var(--white);
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+}
+
+.about-side-box h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 16px;
+}
+
+.about-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.about-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.about-highlights li span {
+    font-size: 1.4rem;
+}
+
+.about-highlights strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--green-900);
+}
+
+.about-highlights p {
+    font-size: 0.85rem;
+    color: var(--slate-600);
+}
+
+/* ============================================================================
+   9. MODALAI, TOAST PRANEŠIMAI IR PORAŠTĖ
+   ============================================================================ */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(20, 38, 29, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-window {
+    width: 100%;
+    max-width: 620px;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--green-200);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: var(--green-50);
+    border-bottom: 1px solid var(--green-100);
+}
+
+.modal-header h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--slate-600);
+}
+
+.modal-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-desc {
+    font-size: 0.92rem;
+    color: var(--slate-700);
+}
+
+.modal-status-banner {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--yellow-50);
+    border: 1px solid var(--yellow-200);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--green-900);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--green-900);
+}
+
+.modal-help-box {
+    padding: 14px 18px;
+    background: var(--bg-page);
+    border: 1px solid var(--green-100);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    color: var(--slate-700);
+}
+
+.modal-help-box ol {
+    padding-left: 18px;
+    margin-top: 6px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    background: var(--bg-page);
+    border-top: 1px solid var(--slate-200);
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: var(--green-900);
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--yellow-500);
+}
+
+.site-footer {
+    padding: 28px 0;
+    background: var(--white);
+    border-top: 1px solid var(--green-100);
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--slate-600);
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-left strong {
+    color: var(--green-900);
+}
+
+/* ============================================================================
+   9.5. TIKROJO MOKYKLOS VALGYKLOS MENIU PATIEKALŲ PASIRINKIMAS (CHIPS)
+   ============================================================================ */
+
+.day-canteen-selection {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+/* „Tavo lėkštė“ – pasirinktų patiekalų laukai: pilnas tekstas be nukirpimo */
+.day-field-input {
+    resize: none;
+    overflow: hidden;
+    min-height: 42px;
+    line-height: 1.45;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #0F172A;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: inherit;
+}
+
+.field-item .field-label {
+    font-size: 0.86rem;
+}
+
+.canteen-selection-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(46, 125, 91, 0.15);
+}
+
+.canteen-sheet-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--green-600);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.02em;
+}
+
+.canteen-selection-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.canteen-chips-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Kiekviena kategorija – atskira eilutė su aiškia antrašte */
+.canteen-chip-group {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #E2E8F0;
+}
+
+.canteen-chip-group:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+.canteen-group-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #0F172A;
+    padding-top: 8px;
+    line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+    .canteen-chip-group {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .canteen-group-label {
+        padding-top: 0;
+    }
+}
+
+.canteen-chips-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-day-add-custom {
+    background: #FEF3C7;
+    border: 1.5px solid #F59E0B;
+    color: #92400E;
+    font-weight: 800;
+}
+
+.btn-day-add-custom:hover {
+    background: #FDE68A;
+    border-color: #D97706;
+    color: #78350F;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
+}
+
+.btn-secondary-bold {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    border: 2px solid #F59E0B;
+    color: #92400E;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary-bold:hover {
+    background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+    border-color: #D97706;
+    color: #78350F;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+
+.canteen-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1E293B;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    line-height: 1.3;
+    user-select: none;
+    text-align: left;
+    font-family: inherit;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.canteen-chip:hover {
+    background: #ECFDF5;
+    border-color: #059669;
+    color: #065F46;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.18);
+}
+
+.canteen-chip.active {
+    background: #059669;
+    color: #FFFFFF;
+    border-color: #047857;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+    transform: translateY(-1px);
+}
+
+.canteen-chip.active::before {
+    content: "✓ ";
+    font-weight: 900;
+    font-size: 0.95rem;
+    margin-right: 2px;
+}
+
+/* Nuosavo pridėto patiekalo stilius */
+.canteen-chip.canteen-chip-custom {
+    background: #FFFBEB;
+    border: 2px solid #F59E0B;
+    color: #92400E;
+    font-weight: 700;
+}
+
+.canteen-chip.canteen-chip-custom:hover {
+    background: #FEF3C7;
+    border-color: #D97706;
+    color: #78350F;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.canteen-chip.canteen-chip-custom.active {
+    background: #D97706;
+    border-color: #B45309;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
+}
+
+.custom-dish-star {
+    font-size: 0.95rem;
+}
+
+.custom-dish-name {
+    display: inline-block;
+}
+
+.custom-dish-del-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-left: 6px;
+    background: rgba(0, 0, 0, 0.12);
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.custom-dish-del-btn:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+    transform: scale(1.15);
+}
+
+/* Mygtukas pridėti naują patiekalą prie grupės */
+.canteen-chip.canteen-chip-add-btn {
+    background: #F8FAFC;
+    border: 2px dashed #94A3B8;
+    color: #334155;
+    font-weight: 700;
+}
+
+.canteen-chip.canteen-chip-add-btn:hover {
+    background: #ECFDF5;
+    border-color: #059669;
+    border-style: solid;
+    color: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+}
+
+/* ============================================================================
+   9.6. MAISTINIŲ MEDŽIAGŲ SKYDELIS (BALTYMAI, RIEBALAI, ANGLIAVANDENIAI, SKAIDULOS)
+   ============================================================================ */
+
+.day-nutrition-panel {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.nutrition-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.nutrition-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.nutrition-pill-kcal {
+    display: inline-flex;
+    align-items: center;
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    color: #92400E;
+    font-weight: 900;
+    font-size: 0.95rem;
+    padding: 5px 14px;
+    border-radius: 30px;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
+}
+
+.nutrition-macros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.macro-card {
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-width: 2px;
+    border-style: solid;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: transform 0.18s ease;
+}
+
+.macro-card:hover {
+    transform: translateY(-2px);
+}
+
+.macro-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.macro-val {
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.macro-target {
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.macro-protein {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+}
+.macro-protein .macro-label {
+    color: #1E40AF;
+}
+.macro-protein .macro-val {
+    color: #1D4ED8;
+}
+.macro-protein .macro-target {
+    color: #2563EB;
+}
+
+.macro-fat {
+    background: #FFFBEB;
+    border-color: #FCD34D;
+}
+.macro-fat .macro-label {
+    color: #92400E;
+}
+.macro-fat .macro-val {
+    color: #B45309;
+}
+.macro-fat .macro-target {
+    color: #D97706;
+}
+
+.macro-carbs {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+}
+.macro-carbs .macro-label {
+    color: #166534;
+}
+.macro-carbs .macro-val {
+    color: #15803D;
+}
+.macro-carbs .macro-target {
+    color: #16A34A;
+}
+
+.macro-fiber {
+    background: #FAF5FF;
+    border-color: #D8B4FE;
+}
+.macro-fiber .macro-label {
+    color: #581C87;
+}
+.macro-fiber .macro-val {
+    color: #7E22CE;
+}
+.macro-fiber .macro-target {
+    color: #9333EA;
+}
+
+.day-tips-box {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.tips-box-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 10px;
+}
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.45;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-style: solid;
+}
+
+.tip-good {
+    background: #ECFDF5;
+    color: #065F46;
+    border-color: #6EE7B7;
+    font-weight: 600;
+}
+
+.tip-warning {
+    background: #FEF2F2;
+    color: #991B1B;
+    border-color: #FCA5A5;
+    font-weight: 600;
+}
+
+.tip-neutral {
+    background: #F0F9FF;
+    color: #075985;
+    border-color: #7DD3FC;
+    font-weight: 600;
+}
+
+/* 9.7. SAVAITĖS MAISTINIŲ MEDŽIAGŲ SUVESTINĖ */
+.weekly-nutrition-dashboard {
+    background: #FFFFFF;
+    border: 2px solid #059669;
+    border-top: 6px solid #059669;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.14);
+}
+
+.weekly-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+.weekly-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.weekly-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0F172A;
+}
+
+.weekly-subtitle {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.weekly-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.weekly-stat-card {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: transform 0.18s ease;
+}
+
+.weekly-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #CBD5E1;
+}
+
+.weekly-stat-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.weekly-stat-value {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #0F172A;
+    display: block;
+    line-height: 1.15;
+}
+
+.weekly-stat-sub {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748B;
+    display: block;
+    margin-top: 4px;
+}
+
+.weekly-summary-advice {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-left: 6px solid #059669;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    color: #1E293B;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.5;
+}
+
+/* 9.8. PRIDĖTI SAVO PATIEKALĄ MODALAS */
+.modal-window-lg {
+    max-width: 680px;
+    width: 95%;
+}
+
+.modal-header-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 640px) {
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.custom-nutrition-fieldset {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+}
+
+.fieldset-header {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 12px;
+}
+
+.fieldset-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.fieldset-hint {
+    font-size: 0.78rem;
+    color: #64748B;
+}
+
+.macros-input-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 720px) {
+    .macros-input-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.macro-input-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.macro-input-item label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #334155;
+}
+
+.macro-num-input {
+    padding: 8px 10px;
+    font-size: 0.90rem;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+}
+
+.macro-num-input:focus {
+    border-color: #059669;
+}
+
+.custom-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1E293B;
+    cursor: pointer;
+}
+
+.custom-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #059669;
+    cursor: pointer;
+}
+
+/* ============================================================================
+   10. PRITAIKYMAS EKRANAMS (RESPONSIVE) IR SPAUSDINIMAS (@media print)
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+    .hero-grid,
+    .about-card,
+    .overall-score-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fields-grid-6,
+    .improved-dishes-grid,
+    .api-steps-grid,
+    .weekly-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .criteria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Telefone serverio būsenoje rodome tik spalvotą tašką */
+    #apiStatusText {
+        display: none;
+    }
+
+    .api-status-pill {
+        padding: 10px;
+        flex-shrink: 0;
+    }
+
+    .brand-authors {
+        display: none;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    /* Neleidžiame plačiam turiniui ištempti puslapio už ekrano ribų */
+    .hero-grid > *,
+    .day-card,
+    .day-card-body,
+    .canteen-chip-group > * {
+        min-width: 0;
+    }
+
+    .hero-badge {
+        white-space: normal;
+        max-width: 100%;
+    }
+
+    .canteen-chip {
+        white-space: normal;
+    }
+
+    .day-card-body {
+        padding: 16px;
+    }
+
+    .day-card-footer-nav {
+        justify-content: center;
+    }
+
+    .steps-grid,
+    .fields-grid-6,
+    .nutrition-macros-grid,
+    .pros-cons-grid,
+    .facts-assumptions-grid,
+    .daily-analysis-grid,
+    .changes-grid,
+    .improved-dishes-grid,
+    .team-grid,
+    .api-steps-grid,
+    .weekly-stats-grid,
+    .criteria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .day-jump-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom-actions-card,
+    .result-block {
+        padding: 20px;
+    }
+}
+
+@media print {
+    body {
+        background: #FFFFFF;
+    }
+    .site-header,
+    .hero-section,
+    .steps-strip,
+    .menu-input-section,
+    .api-setup-alert-section,
+    .loading-section,
+    .about-section,
+    .no-print,
+    .toast-container {
+        display: none !important;
+    }
+    .print-only-header {
+        display: block;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #163A2A;
+    }
+    .results-section {
+        display: block !important;
+        padding: 0;
+    }
+    .result-block {
+        box-shadow: none;
+        border: 1px solid #CBDAD1;
+        break-inside: avoid;
+        margin-bottom: 18px;
+    }
+}
+
+
+/* ============================================================================
+   PILNOS MITYBOS STEBĖJIMO SISTEMOS STILIAI (INTEGRUOTA Į ESAMĄ DIZAINĄ)
+   ============================================================================ */
+
+.tracker-header {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--green-100);
+    box-shadow: var(--shadow-sm);
+}
+
+.tracker-header .header-inner {
+    flex-wrap: wrap;
+    padding: 10px 24px;
+    min-height: 70px;
+}
+
+.primary-tabs-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    background: var(--green-50);
+    border: 1.5px solid var(--green-200);
+    border-radius: 14px;
+}
+
+.primary-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--slate-700);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.primary-tab-btn:hover {
+    background: var(--white);
+    color: var(--green-800);
+}
+
+.primary-tab-btn.active {
+    background: var(--green-600);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(46, 125, 91, 0.25);
+}
+
+.nav-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--yellow-200);
+    color: var(--green-900);
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.primary-tab-btn.active .nav-count-badge {
+    background: var(--yellow-300);
+    color: var(--green-900);
+}
+
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.active-person-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--yellow-50);
+    border: 1.5px solid var(--yellow-200);
+    border-radius: 999px;
+}
+
+.header-person-select {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green-900);
+    max-width: 170px;
+    cursor: pointer;
+}
+
+.header-person-select:focus {
+    outline: none;
+}
+
+/* Bendros naujų sekcijų kortelės */
+.tracker-section {
+    padding: 36px 0 64px;
+}
+
+.tracker-card {
+    background: var(--white);
+    border: 2px solid var(--green-100);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 22px;
+}
+
+.card-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.card-head-row h3,
+.card-head-row h4 {
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.muted-hint {
+    font-size: 0.88rem;
+    color: var(--slate-600);
+    margin-bottom: 12px;
+}
+
+.badge-soft {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-800);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.badge-ai {
+    background: var(--yellow-100);
+    color: var(--yellow-700);
+}
+
+.btn-sm {
+    padding: 7px 13px;
+    font-size: 0.84rem;
+    border-radius: 10px;
+}
+
+.btn-xs {
+    padding: 5px 10px;
+    font-size: 0.79rem;
+    border-radius: 8px;
+}
+
+/* Valgyklos perkėlimo į dienoraštį juosta */
+.canteen-diary-bar {
+    background: linear-gradient(135deg, var(--green-50) 0%, var(--yellow-50) 100%);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.canteen-diary-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.canteen-diary-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.canteen-diary-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1.5px solid var(--green-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.canteen-diary-title-wrap h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.canteen-diary-title-wrap p {
+    font-size: 0.86rem;
+    color: var(--slate-600);
+}
+
+.canteen-diary-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.cd-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cd-control label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.cd-person-row {
+    display: flex;
+    gap: 6px;
+}
+
+.canteen-diary-preview {
+    background: var(--white);
+    border: 1.5px solid var(--green-200);
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 0.88rem;
+    color: var(--slate-700);
+}
+
+.preview-summary-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.preview-macros {
+    color: var(--green-900);
+    font-weight: 600;
+}
+
+.text-warn {
+    color: var(--yellow-700);
+    font-weight: 700;
+}
+
+/* Kitas maistas */
+.context-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.other-food-input-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+}
+
+.quick-examples-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+}
+
+.quick-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--slate-600);
+}
+
+.example-pill-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--green-200);
+    background: var(--green-50);
+    color: var(--green-800);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.example-pill-btn:hover {
+    background: var(--yellow-100);
+    border-color: var(--yellow-500);
+}
+
+.other-food-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.db-quick-search-box {
+    border-top: 1px dashed var(--green-200);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.db-quick-search-box label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--green-900);
+}
+
+.db-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.db-search-item-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--green-200);
+    background: var(--bg-page);
+    font-family: inherit;
+    font-size: 0.84rem;
+    color: var(--slate-900);
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition);
+}
+
+.db-search-item-btn:hover {
+    background: var(--green-50);
+    border-color: var(--green-500);
+}
+
+.db-search-kcal {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green-700);
+    white-space: nowrap;
+}
+
+.db-search-empty {
+    font-size: 0.82rem;
+    color: var(--slate-600);
+    padding: 6px 4px;
+}
+
+/* Nuotraukos įkėlimas */
+.photo-upload-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 185px;
+    border: 2px dashed var(--green-400);
+    border-radius: 16px;
+    background: var(--green-50);
+    cursor: pointer;
+    overflow: hidden;
+    margin-bottom: 14px;
+    transition: var(--transition);
+}
+
+.photo-upload-dropzone:hover {
+    background: var(--yellow-50);
+    border-color: var(--yellow-500);
+}
+
+.hidden-file-input {
+    display: none;
+}
+
+.dropzone-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 20px;
+    color: var(--slate-700);
+}
+
+.dropzone-icon {
+    font-size: 2.2rem;
+}
+
+.dropzone-placeholder span:last-child {
+    font-size: 0.8rem;
+    color: var(--slate-500);
+}
+
+.photo-preview-img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.info-callout,
+.warning-callout,
+.privacy-note-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.info-callout,
+.privacy-note-bar {
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    color: var(--slate-700);
+}
+
+.warning-callout {
+    background: var(--yellow-50);
+    border: 1.5px solid var(--yellow-500);
+    color: var(--green-900);
+    margin-bottom: 14px;
+}
+
+.inline-loading-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mini-spinner {
+    width: 34px;
+    height: 34px;
+    border: 4px solid var(--green-100);
+    border-top-color: var(--green-600);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    flex-shrink: 0;
+}
+
+/* Peržiūros ir redagavimo lentelė prieš išsaugant */
+.review-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 16px;
+}
+
+.review-food-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.review-food-table th {
+    text-align: left;
+    font-size: 0.79rem;
+    font-weight: 800;
+    color: var(--green-900);
+    background: var(--green-50);
+    padding: 10px 8px;
+    border-bottom: 1.5px solid var(--green-200);
+}
+
+.review-food-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--slate-200);
+    vertical-align: top;
+}
+
+.review-food-table tr.row-estimated {
+    background: var(--yellow-50);
+}
+
+.table-input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 7px 9px;
+    border: 1.5px solid var(--slate-300);
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.table-input-num {
+    width: 78px;
+}
+
+.table-input-name {
+    min-width: 190px;
+}
+
+.est-note-tag {
+    font-size: 0.74rem;
+    color: var(--yellow-700);
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.btn-remove-row,
+.btn-del-meal {
+    border: 1px solid var(--slate-300);
+    background: var(--white);
+    color: var(--slate-600);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.btn-remove-row:hover,
+.btn-del-meal:hover {
+    background: var(--danger-50);
+    border-color: var(--danger-600);
+    color: var(--danger-600);
+}
+
+.review-summary-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 12px;
+}
+
+.review-totals-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rev-tot-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--green-900);
+}
+
+.review-footer-btns {
+    display: flex;
+    gap: 10px;
+}
+
+/* Žmonių sąrašas ir profiliai */
+.people-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.person-card {
+    background: var(--white);
+    border: 2px solid var(--green-100);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.person-card:hover {
+    border-color: var(--green-400);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.person-card.active {
+    border-color: var(--green-600);
+    background: linear-gradient(180deg, var(--green-50) 0%, var(--white) 100%);
+    box-shadow: var(--shadow-md);
+}
+
+.person-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.person-avatar,
+.person-avatar-lg {
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-600), var(--green-800));
+    color: var(--white);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.person-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+}
+
+.person-avatar-lg {
+    width: 58px;
+    height: 58px;
+    font-size: 1.35rem;
+}
+
+.person-card-info h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.person-card-info span {
+    font-size: 0.81rem;
+    color: var(--slate-600);
+}
+
+.active-person-tag {
+    margin-left: auto;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--green-600);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.person-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.83rem;
+    color: var(--slate-700);
+}
+
+.person-card-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.empty-people-state {
+    text-align: center;
+    padding: 46px 24px;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.empty-people-state p {
+    color: var(--slate-600);
+    max-width: 520px;
+    margin: 8px auto 20px;
+}
+
+/* Aktyvaus žmogaus darbo sritis */
+.person-hero-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px 26px;
+    background: linear-gradient(135deg, var(--green-50) 0%, var(--yellow-50) 100%);
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    margin-bottom: 18px;
+}
+
+.person-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.person-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.person-name-row h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--green-900);
+}
+
+.age-group-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.age-group-badge.is-minor {
+    background: var(--yellow-200);
+    color: var(--green-900);
+}
+
+.age-group-badge.is-adult {
+    background: var(--green-100);
+    color: var(--green-800);
+}
+
+.person-meta-line {
+    font-size: 0.9rem;
+    color: var(--slate-700);
+    margin-top: 2px;
+}
+
+.person-hero-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.person-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.person-subtab-btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--green-200);
+    background: var(--white);
+    color: var(--slate-700);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.person-subtab-btn.active {
+    background: var(--green-600);
+    border-color: var(--green-600);
+    color: var(--white);
+}
+
+.date-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.date-nav-controls,
+.quick-log-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.date-picker-compact {
+    width: auto;
+    padding: 7px 12px;
+    font-weight: 700;
+}
+
+/* KPI kortelės */
+.stats-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-kpi-card {
+    background: var(--white);
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-kpi-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--slate-600);
+}
+
+.stat-kpi-pct {
+    color: var(--green-700);
+    font-weight: 800;
+}
+
+.stat-kpi-val {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin: 4px 0 8px;
+}
+
+.stat-progress-track,
+.progress-track-lg {
+    width: 100%;
+    height: 9px;
+    background: var(--slate-200);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-track-lg {
+    height: 14px;
+}
+
+.stat-progress-fill,
+.progress-fill-water {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.bar-green { background: var(--green-600); }
+.bar-emerald { background: #10B981; }
+.bar-amber { background: #F59E0B; }
+.bar-yellow { background: #EAB308; }
+.bar-teal { background: #14B8A6; }
+.bar-rose { background: #F43F5E; }
+.progress-fill-water { background: linear-gradient(90deg, #38BDF8, #0284C7); }
+
+.stat-kpi-sub {
+    font-size: 0.76rem;
+    color: var(--slate-500);
+    margin-top: 6px;
+}
+
+.stats-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.water-btns-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.donut-flex {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.88rem;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Dienoraščio valgiai */
+.diary-empty-box {
+    padding: 20px;
+    text-align: center;
+    background: var(--bg-page);
+    border-radius: 12px;
+    color: var(--slate-600);
+    font-size: 0.9rem;
+}
+
+.diary-meal-group {
+    border: 1.5px solid var(--green-100);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.diary-meal-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 11px 16px;
+    background: var(--green-50);
+    border-bottom: 1px solid var(--green-100);
+    font-size: 0.92rem;
+    color: var(--green-900);
+}
+
+.meal-group-totals {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--green-700);
+}
+
+.diary-meal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--slate-200);
+    font-size: 0.88rem;
+}
+
+.diary-meal-row:last-child {
+    border-bottom: none;
+}
+
+.diary-meal-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--slate-900);
+}
+
+.source-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--yellow-100);
+    color: var(--green-900);
+}
+
+.diary-meal-macros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.81rem;
+    color: var(--slate-600);
+}
+
+/* Savaitės ir mėnesio grafikas */
+.period-toggle-group {
+    display: inline-flex;
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    border-radius: 10px;
+    padding: 3px;
+}
+
+.period-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--slate-700);
+    cursor: pointer;
+}
+
+.period-btn.active {
+    background: var(--green-600);
+    color: var(--white);
+}
+
+.trend-averages-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.trend-avg-pill {
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    border: 1px solid var(--green-100);
+    display: flex;
+    flex-direction: column;
+}
+
+.trend-avg-pill span {
+    font-size: 0.76rem;
+    color: var(--slate-600);
+    font-weight: 600;
+}
+
+.trend-avg-pill strong {
+    font-size: 1.08rem;
+    color: var(--green-900);
+    font-weight: 800;
+}
+
+.trend-chart-container {
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.bar-chart-grid {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 170px;
+    padding-top: 22px;
+}
+
+.bar-chart-grid.is-monthly {
+    min-width: 780px;
+    gap: 4px;
+}
+
+.bar-col-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 4px 2px;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.bar-col-btn:hover,
+.bar-col-btn.is-selected {
+    background: var(--yellow-50);
+}
+
+.bar-val-top {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--green-800);
+    min-height: 15px;
+}
+
+.bar-track-v {
+    width: 100%;
+    max-width: 34px;
+    height: 110px;
+    background: var(--slate-200);
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.bar-fill-v {
+    width: 100%;
+    background: var(--slate-300);
+    border-radius: 8px;
+    transition: height 0.3s ease;
+}
+
+.bar-fill-v.has-val {
+    background: linear-gradient(180deg, var(--green-400), var(--green-600));
+}
+
+.bar-col-btn.is-selected .bar-fill-v.has-val {
+    background: linear-gradient(180deg, var(--yellow-500), var(--yellow-600));
+}
+
+.bar-date-lbl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--slate-600);
+}
+
+/* Mitybos poreikių skaičiuoklė */
+.needs-minor-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--yellow-50);
+    border: 2px solid var(--yellow-200);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.minor-icon {
+    font-size: 2.2rem;
+}
+
+.needs-principles-grid,
+.adult-needs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.needs-principle-card,
+.adult-need-box {
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--bg-page);
+    border: 1.5px solid var(--green-100);
+}
+
+.needs-principle-card span {
+    font-size: 1.5rem;
+}
+
+.needs-principle-card h4 {
+    margin: 6px 0 4px;
+    color: var(--green-900);
+    font-weight: 800;
+}
+
+.needs-principle-card p {
+    font-size: 0.87rem;
+    color: var(--slate-700);
+}
+
+.adult-need-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.adult-need-box.highlight {
+    background: var(--green-50);
+    border-color: var(--green-400);
+}
+
+.adult-need-box span {
+    font-size: 0.84rem;
+    color: var(--slate-600);
+    font-weight: 700;
+}
+
+.adult-need-box strong {
+    font-size: 1.45rem;
+    color: var(--green-900);
+    font-weight: 800;
+}
+
+/* AI patarėjas */
+.advisor-intro-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.advisor-meta-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1.5px solid var(--slate-200);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green-800);
+}
+
+.advisor-section-box {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--bg-page);
+    border: 1px solid var(--green-100);
+    margin-bottom: 14px;
+}
+
+.advisor-section-box.box-warn {
+    background: var(--yellow-50);
+    border-color: var(--yellow-200);
+}
+
+.advisor-section-box.box-good {
+    background: var(--green-50);
+    border-color: var(--green-200);
+}
+
+.advisor-section-box h4 {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 8px;
+}
+
+.advisor-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.muted-empty-card {
+    text-align: center;
+    color: var(--slate-600);
+    padding: 32px 20px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Prisitaikymas prie planšečių ir telefonų ekranų */
+@media (max-width: 1024px) {
+    .canteen-diary-controls,
+    .people-cards-grid,
+    .stats-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .other-food-input-grid,
+    .stats-two-col,
+    .advisor-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .tracker-header .header-inner {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .primary-tabs-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .primary-tab-btn {
+        min-width: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 0.76rem;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    .primary-tab-btn .tab-emoji {
+        font-size: 0.9rem;
+    }
+
+    .nav-count-badge {
+        min-width: 18px;
+        height: 18px;
+        font-size: 0.68rem;
+        padding: 0 4px;
+    }
+
+    .header-right-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .active-person-switcher {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .header-person-select {
+        width: 100%;
+        max-width: none;
+    }
+
+    .canteen-diary-controls,
+    .context-grid-3,
+    .people-cards-grid,
+    .stats-kpi-grid,
+    .trend-averages-row,
+    .needs-principles-grid,
+    .adult-needs-grid,
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .tracker-card,
+    .canteen-diary-bar {
+        padding: 16px;
+    }
+}
+
+
+/* Valgymo laiko, greitų laiko mygtukų ir garnyrų pasirinkimo stiliai */
+.canteen-diary-controls {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.context-grid-4 {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 0.9fr;
+    gap: 14px;
+}
+
+.time-presets-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--green-200);
+}
+
+.time-preset-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--green-200);
+    background: var(--bg-page);
+    color: var(--green-900);
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.time-preset-btn:hover,
+.time-preset-btn.active {
+    background: var(--yellow-100);
+    border-color: var(--yellow-500);
+}
+
+.side-dishes-picker {
+    background: var(--bg-page);
+    border: 1.5px solid var(--green-100);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+}
+
+.side-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--green-900);
+    margin-bottom: 10px;
+}
+
+.side-selected-count {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--green-600);
+    color: var(--white);
+}
+
+.side-chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.side-chip-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--slate-300);
+    background: var(--white);
+    color: var(--slate-800);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.side-chip-btn:hover {
+    border-color: var(--green-500);
+    background: var(--green-50);
+}
+
+.side-chip-btn.active {
+    background: var(--green-600);
+    border-color: var(--green-600);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(46, 125, 91, 0.22);
+}
+
+.meal-time-pill {
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+.meal-time-pill.is-late {
+    background: var(--yellow-200);
+    color: var(--yellow-700);
+}
+
+@media (max-width: 1024px) {
+    .canteen-diary-controls,
+    .context-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .canteen-diary-controls,
+    .context-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
